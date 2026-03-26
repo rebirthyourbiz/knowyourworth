@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Soul-Aligned Pricing Calculator — Rebirth Your Biz</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --slate: #526170;
+    --slate-light: #8494a4;
+    --slate-pale: #d6dde3;
+    --rose: #9d6556;
+    --rose-light: #c49388;
+    --rose-pale: #f0e6e2;
+    --sienna: #944926;
+    --cream: #f8f5f1;
+    --warm-white: #fdfbf8;
+    --charcoal: #42474b;
+    --text: #2d3035;
+    --text-mid: #6b7280;
+    --text-light: #9ca3af;
+    --border: #e5ddd6;
+    --border-mid: #cfc6bc;
+    --success: #4a7c6b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Header */
+  .site-header {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--slate);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--rose); font-style: italic; }
+
+  .header-tag {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    font-weight: 500;
+  }
+
+  /* Layout */
+  .page-wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 6rem;
+  }
+
+  /* Progress */
+  .progress-wrap {
+    margin-bottom: 2.5rem;
+  }
+
+  .progress-steps {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 0.6rem;
+  }
+
+  .pstep {
+    height: 3px;
+    flex: 1;
+    border-radius: 99px;
+    background: var(--border);
+    transition: background 0.4s ease;
+  }
+  .pstep.done { background: var(--slate); }
+  .pstep.active { background: var(--rose); }
+
+  .progress-label {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Step */
+  .step { display: none; }
+  .step.visible {
+    display: block;
+    animation: fadeUp 0.35s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    color: var(--charcoal);
+  }
+
+  .step-title em { color: var(--rose); font-style: italic; }
+
+  .step-sub {
+    font-size: 15px;
+    color: var(--text-mid);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+    max-width: 540px;
+  }
+
+  /* Context box */
+  .ctx {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--slate-pale);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+  .ctx.accent { border-left-color: var(--rose-light); }
+
+  /* Form fields */
+  .fg { margin-bottom: 1.25rem; }
+
+  .fl {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--charcoal);
+    letter-spacing: 0.01em;
+  }
+
+  .fh {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 5px;
+    line-height: 1.5;
+  }
+
+  input[type="number"],
+  input[type="text"],
+  select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border-mid);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--slate);
+    box-shadow: 0 0 0 3px rgba(82,97,112,0.1);
+  }
+
+  .pfx { position: relative; }
+  .pfx .px {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    color: var(--text-light);
+    pointer-events: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .pfx input { padding-left: 28px; }
+
+  .sfx { position: relative; }
+  .sfx .sx {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--text-light);
+    pointer-events: none;
+  }
+  .sfx input { padding-right: 38px; }
+
+  .live-note {
+    font-size: 12px;
+    color: var(--rose);
+    margin-top: 6px;
+    min-height: 16px;
+    font-weight: 500;
+  }
+
+  /* Offer type grid */
+  .offer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  .oc {
+    padding: 16px 14px;
+    border: 1px solid var(--border-mid);
+    border-radius: 10px;
+    background: var(--warm-white);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .oc:hover { border-color: var(--slate); background: #f4f1ee; }
+
+  .oc.sel {
+    border-color: var(--rose);
+    border-width: 2px;
+    background: var(--rose-pale);
+  }
+
+  .oc .oi { font-size: 24px; display: block; margin-bottom: 6px; }
+  .oc .ot { font-size: 14px; font-weight: 500; color: var(--charcoal); display: block; margin-bottom: 3px; }
+  .oc .od { font-size: 12px; color: var(--text-light); }
+  .oc.sel .ot { color: var(--rose); }
+
+  /* Two col */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* Section separator */
+  .sep {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-mid);
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+    margin: 1.5rem 0 1rem;
+  }
+  .sep:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+
+  /* Cost item rows */
+  .irow {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .irow input[type="text"] { flex: 2; }
+  .irow .pfx { flex: 1; }
+
+  .irm {
+    background: none;
+    border: 1px solid var(--border-mid);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--text-light);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .irm:hover { color: var(--charcoal); border-color: var(--charcoal); }
+
+  .add-btn {
+    background: none;
+    border: 1px dashed var(--border-mid);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--text-light);
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.2s;
+    margin-top: 4px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .add-btn:hover { border-color: var(--slate); color: var(--slate); }
+
+  .cost-total-bar {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+  }
+  .cost-total-bar .ctl { color: var(--text-mid); }
+  .cost-total-bar .ctv { font-weight: 500; color: var(--charcoal); font-size: 16px; }
+
+  /* Cap blocks */
+  .cb { display: none; }
+  .cb.visible { display: block; }
+
+  /* Energy grid */
+  .egrid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .ebtn {
+    padding: 14px 10px;
+    border: 1px solid var(--border-mid);
+    border-radius: 10px;
+    background: var(--warm-white);
+    cursor: pointer;
+    text-align: center;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-mid);
+    line-height: 1.4;
+    transition: all 0.2s;
+  }
+  .ebtn:hover { border-color: var(--slate); color: var(--charcoal); }
+  .ebtn.sel { border-color: var(--rose); border-width: 2px; color: var(--rose); background: var(--rose-pale); font-weight: 500; }
+  .ebtn .ei { font-size: 22px; display: block; margin-bottom: 6px; }
+  .ebtn .es { font-size: 11px; color: inherit; opacity: 0.8; }
+
+  /* Buttons */
+  .brow {
+    display: flex;
+    gap: 10px;
+    margin-top: 2.5rem;
+    align-items: center;
+  }
+
+  .bbk {
+    background: none;
+    border: 1px solid var(--border-mid);
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .bbk:hover { border-color: var(--charcoal); color: var(--charcoal); }
+
+  .bnx {
+    background: var(--slate);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 30px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    color: #fff;
+    cursor: pointer;
+    margin-left: auto;
+    transition: background 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .bnx:hover { background: var(--charcoal); }
+  .bnx.rose { background: var(--rose); }
+  .bnx.rose:hover { background: #8a5749; }
+
+  .err {
+    font-size: 12px;
+    color: #c0392b;
+    margin-top: 8px;
+    display: none;
+    font-weight: 500;
+  }
+
+  /* Results */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  .pgrid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-bottom: 1.75rem;
+  }
+
+  .mm {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+  .mm .ml {
+    font-size: 10px;
+    color: var(--text-light);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+  .mm .mv { font-size: 20px; font-weight: 500; color: var(--charcoal); }
+
+  /* Reality block */
+  .rb {
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .rb.gap-style { background: rgba(157,101,86,0.08); border: 2px solid var(--rose); }
+  .rb.ok-style { background: rgba(82,97,112,0.06); border: 1px solid var(--slate-pale); }
+
+  .rb-lbl {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .rb-lbl.g { color: var(--rose); }
+  .rb-lbl.o { color: var(--slate); }
+
+  .rb-nums {
+    display: flex;
+    gap: 1.5rem;
+    align-items: baseline;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .rb-num-wrap .rbn-label {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-bottom: 3px;
+  }
+
+  .rb-n {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .rb-n.dream { color: var(--text-light); text-decoration: line-through; }
+  .rb-n.gap-c { color: var(--rose); }
+  .rb-n.ok-c { color: var(--slate); }
+
+  .rb-arrow { font-size: 20px; color: var(--text-light); align-self: center; }
+
+  .rb-msg {
+    font-size: 14px;
+    color: var(--charcoal);
+    line-height: 1.7;
+  }
+  .rb-msg strong { color: var(--rose); }
+
+  .rb-q {
+    font-size: 14px;
+    color: var(--text-mid);
+    font-style: italic;
+    margin-top: 10px;
+    line-height: 1.65;
+    border-top: 1px solid rgba(0,0,0,0.07);
+    padding-top: 10px;
+  }
+
+  /* Mindset block */
+  .mblk {
+    border-left: 3px solid var(--rose-light);
+    padding: 1rem 1rem 1rem 1.25rem;
+    background: rgba(157,101,86,0.04);
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 1.5rem;
+  }
+  .mlbl {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 7px;
+  }
+  .mtxt { font-size: 14px; line-height: 1.7; color: var(--charcoal); }
+  .mrq { font-size: 14px; color: var(--text-mid); font-style: italic; line-height: 1.65; margin-top: 8px; }
+
+  /* Section titles */
+  .stt {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    margin-top: 1.75rem;
+  }
+
+  /* Summary rows */
+  .srow {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    gap: 1rem;
+  }
+  .srow:last-child { border-bottom: none; }
+  .srow .sl { color: var(--text-mid); flex: 1; }
+  .srow .sv { font-weight: 500; color: var(--charcoal); text-align: right; white-space: nowrap; }
+  .srow.hl .sl { color: var(--charcoal); font-weight: 500; }
+  .srow.hl .sv { color: var(--rose); font-size: 16px; }
+  .srow .sub { font-size: 11px; color: var(--text-light); font-weight: 400; margin-left: 6px; }
+
+  /* Price cards */
+  .rcard {
+    border: 1px solid var(--border-mid);
+    border-radius: 12px;
+    background: var(--warm-white);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: box-shadow 0.2s;
+  }
+  .rcard:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+  .rcard.ft {
+    border-color: var(--rose);
+    border-width: 2px;
+    background: #fffaf8;
+  }
+
+  .rtag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .t-min { background: rgba(82,97,112,0.1); color: var(--slate); }
+  .t-aln { background: rgba(157,101,86,0.12); color: var(--rose); }
+  .t-prm { background: rgba(148,73,38,0.1); color: var(--sienna); }
+
+  .rprice {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+
+  .rdesc { font-size: 13px; color: var(--text-mid); line-height: 1.6; margin-top: 6px; }
+
+  .price-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+
+  /* Action buttons */
+  .cpbtn {
+    width: 100%;
+    padding: 13px;
+    background: none;
+    border: 1px solid var(--border-mid);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-mid);
+    cursor: pointer;
+    margin-top: 0.75rem;
+    transition: all 0.2s;
+  }
+  .cpbtn:hover { background: #f0ebe4; color: var(--charcoal); border-color: var(--border-mid); }
+  .cpbtn.copied { color: var(--success); border-color: var(--success); }
+
+  .rebtn {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 12px;
+    background: none;
+    border: 1px solid var(--rose-light);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--rose);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .rebtn:hover { background: var(--rose-pale); }
+
+  /* Profit slider */
+  .profit-slider-wrap { margin-top: 8px; }
+  .profit-slider-wrap input[type="range"] {
+    width: 100%;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--border-mid);
+    outline: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    -webkit-appearance: none;
+  }
+  .profit-slider-wrap input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--rose);
+    cursor: pointer;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  }
+  .profit-slider-wrap input[type="range"]::-moz-range-thumb {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--rose);
+    cursor: pointer;
+    border: 2px solid #fff;
+  }
+  .profit-val-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+  .profit-selected {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--rose);
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 4px;
+  }
+
+  /* Disclaimer */
+  .disclaimer {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.25rem 1.25rem 1rem;
+    margin: 1.75rem 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .disclaimer-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .disclaimer-text { font-size: 13px; color: var(--text-mid); line-height: 1.7; }
+  .disclaimer-text strong { color: var(--charcoal); }
+
+  /* AI Prompt cards */
+  .prompts-section { margin-top: 2rem; }
+  .prompts-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.4rem;
+  }
+  .prompts-sub {
+    font-size: 14px;
+    color: var(--text-mid);
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+  }
+  .prompt-card {
+    border: 1px solid var(--border-mid);
+    border-radius: 10px;
+    background: var(--warm-white);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .prompt-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .prompt-header:hover { background: #f5f0ea; }
+  .prompt-icon { font-size: 18px; flex-shrink: 0; }
+  .prompt-label {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+  .prompt-label span {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-light);
+    margin-top: 1px;
+  }
+  .prompt-toggle {
+    font-size: 12px;
+    color: var(--text-light);
+    transition: transform 0.2s;
+  }
+  .prompt-toggle.open { transform: rotate(180deg); }
+  .prompt-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .prompt-body.open { display: block; }
+  .prompt-text {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-family: 'DM Sans', sans-serif;
+    white-space: pre-wrap;
+  }
+  .prompt-copy-btn {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background: none;
+    border: 1px solid var(--border-mid);
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .prompt-copy-btn:hover { background: #ece7e0; color: var(--charcoal); }
+  .prompt-copy-btn.copied { color: var(--success); border-color: var(--success); }
+
+  /* Footer */
+  .calc-footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-light);
+  }
+  .calc-footer a { color: var(--slate); text-decoration: none; }
+  .calc-footer a:hover { color: var(--rose); }
+  .footer-cta {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 10px 24px;
+    background: var(--slate);
+    color: #fff !important;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none !important;
+    letter-spacing: 0.02em;
+    transition: background 0.2s;
+  }
+  .footer-cta:hover { background: var(--charcoal) !important; color: #fff !important; }
+
+  /* Responsive */
+  @media (max-width: 520px) {
+    .page-wrap { padding: 2rem 1rem 5rem; }
+    .step-title { font-size: 26px; }
+    .offer-grid { grid-template-columns: 1fr 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .egrid { grid-template-columns: repeat(3,1fr); }
+    .pgrid { grid-template-columns: 1fr 1fr; }
+    .price-pair { grid-template-columns: 1fr; }
+    .site-header { padding: 1rem; }
+    .rprice { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="https://rebirthyourbiz.com" class="logo">Rebirth <span>Your Biz</span></a>
+  <span class="header-tag">Soul-Aligned Pricing</span>
+</header>
+
+<div class="page-wrap">
+
+  <div class="progress-wrap">
+    <div class="progress-steps" id="pbar">
+      <div class="pstep active" id="ps0"></div>
+      <div class="pstep" id="ps1"></div>
+      <div class="pstep" id="ps2"></div>
+      <div class="pstep" id="ps3"></div>
+      <div class="pstep" id="ps4"></div>
+    </div>
+    <div class="progress-label" id="pLabel">Step 1 of 5</div>
+  </div>
+
+  <!-- ───── STEP 0: Setup ───── -->
+  <div class="step visible" id="step0">
+    <div class="step-eyebrow">Soul-aligned pricing calculator</div>
+    <h1 class="step-title">What number have you been <em>sitting on?</em></h1>
+    <p class="step-sub">Start with your gut feeling — the number that floats around when you think about what to charge. Then we'll work through every real cost to see if it actually holds up.</p>
+
+    <div class="fg">
+      <label class="fl">What's your offer called?</label>
+      <input type="text" id="offerName" placeholder="e.g. 6-Week Coaching Container, Soul-Led Course…"/>
+    </div>
+
+    <div class="fg">
+      <label class="fl">What type of offer is this?</label>
+      <div class="offer-grid">
+        <div class="oc" id="oc-solo" onclick="setOT('solo')"><span class="oi">🤝</span><span class="ot">1:1</span><span class="od">Coaching, sessions, VIP days</span></div>
+        <div class="oc" id="oc-group" onclick="setOT('group')"><span class="oi">👥</span><span class="ot">Group program</span><span class="od">Container, mastermind, cohort</span></div>
+        <div class="oc" id="oc-course" onclick="setOT('course')"><span class="oi">📚</span><span class="ot">Course / digital product</span><span class="od">Self-paced or live launch</span></div>
+        <div class="oc" id="oc-membership" onclick="setOT('membership')"><span class="oi">🌀</span><span class="ot">Membership / community</span><span class="od">Recurring access model</span></div>
+      </div>
+    </div>
+
+    <div class="fg">
+      <label class="fl">Currency</label>
+      <select id="currency" onchange="updateSymbols()">
+        <option value="$">AUD / USD ($)</option>
+        <option value="£">GBP (£)</option>
+        <option value="€">EUR (€)</option>
+        <option value="NZ$">NZD (NZ$)</option>
+        <option value="CA$">CAD (CA$)</option>
+      </select>
+    </div>
+
+    <div class="fg">
+      <label class="fl">Your dream price — <em style="font-style:italic;font-weight:400;color:var(--text-mid);">per person</em></label>
+      <div class="pfx"><span class="px" id="sym0">$</span><input type="number" id="dreamPrice" placeholder="e.g. 1500" min="0"/></div>
+      <p class="fh">This is the price <strong>per person</strong> — what each individual client, participant, student, or member would pay. Not your total revenue goal. Just the number that floats around when you think "what should I charge for this?"</p>
+    </div>
+
+    <p class="err" id="err0">Please select an offer type and enter your dream price to continue</p>
+    <div class="brow"><button class="bnx rose" onclick="nxt0()">Next — let's check the numbers →</button></div>
+  </div>
+
+  <!-- ───── STEP 1: Overhead costs ───── -->
+  <div class="step" id="step1">
+    <div class="step-eyebrow">Step 1 of 4 — Offer overhead</div>
+    <h1 class="step-title">What does it cost to <em>build and run</em> this offer?</h1>
+    <p class="step-sub">Every cost that exists because of this offer — platforms, tools, subscriptions, anything you're paying for to create or deliver it.</p>
+
+    <div class="ctx">💡 Be thorough. This is where most people underestimate. If a tool is shared across multiple offers, add just your portion. Include anything you had to pay for before a single sale comes in.</div>
+
+    <div class="sep" style="border-top:none;padding-top:0;margin-top:0;">Platform + tools</div>
+    <div id="toolList"></div>
+    <button class="add-btn" onclick="addRow('tool')">+ Add platform or tool cost</button>
+
+    <div class="sep">Payment + transaction fees</div>
+    <div class="fg" style="margin-top:0.75rem;">
+      <label class="fl">Payment processor fee</label>
+      <div class="sfx"><input type="number" id="payFee" placeholder="e.g. 2.9" min="0" max="20" step="0.1" oninput="updateFixedTotal()"/><span class="sx">%</span></div>
+      <p class="fh">Stripe ~2.9% + 30¢ · PayPal ~3.49% · Podia passes through Stripe fees · taken per transaction</p>
+    </div>
+
+    <div class="sep">Other offer costs</div>
+    <div class="ctx" style="margin-bottom:1rem;">Things that don't fit neatly into platform or tools — but are still real costs of this offer. Examples: <strong>graphic design or branding</strong> for the offer assets · <strong>copywriting help</strong> for the sales page · <strong>a VA or tech support</strong> to set it up · <strong>paid ads or boosted posts</strong> to launch it · <strong>props, materials, or printing</strong> for in-person or physical elements · <strong>a photographer or videographer</strong> for content · <strong>music licensing</strong> for videos · <strong>a course review or feedback</strong> from a mentor. If you paid for it because of this offer, it belongs here.</div>
+    <div id="otherList"></div>
+    <button class="add-btn" onclick="addRow('other')">+ Add another cost</button>
+
+    <div class="cost-total-bar">
+      <span class="ctl">Total fixed costs</span>
+      <span class="ctv" id="fixedTotalDisplay">$0</span>
+    </div>
+
+    <div class="brow">
+      <button class="bbk" onclick="goTo(0)">← Back</button>
+      <button class="bnx" onclick="goTo(2)">Next →</button>
+    </div>
+  </div>
+
+  <!-- ───── STEP 2: Your cut ───── -->
+  <div class="step" id="step2">
+    <div class="step-eyebrow">Step 2 of 4 — Your cut</div>
+    <h1 class="step-title">What do <em>you</em> actually keep?</h1>
+    <p class="step-sub">These are percentages pulled from every dollar this offer earns — before you see a cent. Let's make sure they're all accounted for.</p>
+
+    <div class="ctx">💡 This is based on the <strong>Profit First method</strong> — the idea that you pay yourself, set aside profit, cover tax, then run your business on what's left. It flips the usual order and means you're never scrambling at tax time or wondering where the money went. Each % below is pulled from every dollar this offer earns before you spend a cent.</div>
+
+    <div class="fg">
+      <label class="fl">Tax rate</label>
+      <div class="sfx"><input type="number" id="taxRate" placeholder="e.g. 28" min="0" max="60" step="1" oninput="updateCutNote()"/><span class="sx">%</span></div>
+      <p class="fh">AUS sole traders typically 25–32% · US varies by state · leave blank if you handle this separately</p>
+    </div>
+
+    <div class="fg">
+      <label class="fl">Profit set-aside</label>
+      <div class="profit-selected" id="profitDisplay">10%</div>
+      <div class="profit-slider-wrap">
+        <input type="range" id="profitPct" min="1" max="20" value="10" step="1" oninput="updateProfitDisplay();updateCutNote()"/>
+        <div class="profit-val-row"><span>1%</span><span>10%</span><span>20%</span></div>
+      </div>
+      <p class="fh" style="margin-top:8px;">Profit First recommends 1–20% depending on your revenue stage. This is yours to keep — not to spend on the business.</p>
+    </div>
+
+    <div class="fg">
+      <label class="fl">Self-care + recovery budget</label>
+      <div class="pfx"><span class="px" id="sym-sc">$</span><input type="number" id="scAmt" placeholder="e.g. 200" min="0" oninput="updateCutNote()"/></div>
+      <p class="fh">A dollar amount you're committing to spend on yourself after delivering this offer — rest, massage, therapy, a nice dinner, whatever fills you back up</p>
+    </div>
+
+    <div class="fg">
+      <label class="fl">What will your self-care look like? <span style="font-weight:400;color:var(--text-light);">(optional)</span></label>
+      <input type="text" id="scName" placeholder="e.g. Massage + a day off, dinner out, a weekend away…"/>
+      <p class="fh">Name it. Make it real. This is part of the price.</p>
+    </div>
+
+    <div class="ctx accent" id="cutNote" style="display:none;"></div>
+
+    <div class="brow">
+      <button class="bbk" onclick="goTo(1)">← Back</button>
+      <button class="bnx" onclick="goTo(3)">Next →</button>
+    </div>
+  </div>
+
+  <!-- ───── STEP 3: Capacity ───── -->
+  <div class="step" id="step3">
+    <div class="step-eyebrow">Step 3 of 4 — Your time + capacity</div>
+    <h1 class="step-title" id="cap-head">How much of <em>you</em> does this take?</h1>
+    <p class="step-sub" id="cap-sub">Your time is the one thing you can't get back. Let's make sure it's properly accounted for.</p>
+
+    <!-- 1:1 -->
+    <div class="cb" id="cb-solo">
+      <div class="ctx">💡 Think every hour that goes into one client — not just call time. Prep, follow-up, voice notes, emails, thinking time. All of it.</div>
+      <div class="fg">
+        <label class="fl">Hours per client per month</label>
+        <input type="number" id="solo-hrs" placeholder="e.g. 5" min="0.5" step="0.5" oninput="capNote('solo')"/>
+        <p class="fh">Calls + prep + follow-up + admin</p>
+      </div>
+      <div class="two-col">
+        <div class="fg">
+          <label class="fl">Minimum clients you'd take</label>
+          <input type="number" id="solo-min" placeholder="e.g. 2" min="1" oninput="capNote('solo')"/>
+          <p class="fh">Your floor — lowest you'd run this</p>
+        </div>
+        <div class="fg">
+          <label class="fl">Ideal / manifest number</label>
+          <input type="number" id="solo-ideal" placeholder="e.g. 6" min="1" oninput="capNote('solo')"/>
+          <p class="fh">What you're calling in</p>
+        </div>
+      </div>
+      <div class="live-note" id="note-solo"></div>
+    </div>
+
+    <!-- Group -->
+    <div class="cb" id="cb-group">
+      <div class="ctx">💡 Your time is split across the whole cohort. Price per person must cover the full time cost — at both your minimum and dream fill rate.</div>
+      <div class="two-col">
+        <div class="fg">
+          <label class="fl">Delivery hours per week</label>
+          <input type="number" id="grp-hpw" placeholder="e.g. 6" min="0.5" step="0.5" oninput="capNote('group')"/>
+          <p class="fh">Live calls + teaching</p>
+        </div>
+        <div class="fg">
+          <label class="fl">Duration (weeks)</label>
+          <input type="number" id="grp-wks" placeholder="e.g. 8" min="1" oninput="capNote('group')"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Admin + support hours per week</label>
+        <input type="number" id="grp-adm" placeholder="e.g. 2" min="0" step="0.5" oninput="capNote('group')"/>
+        <p class="fh">Community, emails, feedback, prep</p>
+      </div>
+      <div class="two-col">
+        <div class="fg">
+          <label class="fl">Minimum spots to run it</label>
+          <input type="number" id="grp-min" placeholder="e.g. 4" min="1" oninput="capNote('group')"/>
+          <p class="fh">Lowest you'd open doors</p>
+        </div>
+        <div class="fg">
+          <label class="fl">Ideal / manifest spots</label>
+          <input type="number" id="grp-ideal" placeholder="e.g. 15" min="1" oninput="capNote('group')"/>
+          <p class="fh">What you're calling in</p>
+        </div>
+      </div>
+      <div class="live-note" id="note-group"></div>
+    </div>
+
+    <!-- Course -->
+    <div class="cb" id="cb-course">
+      <div class="ctx">💡 Courses have two time costs: creation (upfront investment) and ongoing support. Since you build it once but sell it many times, we spread your creation hours across how long you plan to run it — so each sale carries a fair share of that upfront time.</div>
+      <div class="two-col">
+        <div class="fg">
+          <label class="fl">Total creation hours</label>
+          <input type="number" id="crs-cre" placeholder="e.g. 40" min="0" oninput="capNote('course')"/>
+          <p class="fh">Recording, writing, building</p>
+        </div>
+        <div class="fg">
+          <label class="fl">How long until you update or relaunch?</label>
+          <input type="number" id="crs-amt" placeholder="e.g. 12" min="1" oninput="capNote('course')"/>
+          <p class="fh">In months — e.g. 12 if you plan to refresh it annually. Your creation hours get spread across this window.</p>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Monthly ongoing support hours</label>
+        <input type="number" id="crs-sup" placeholder="e.g. 3" min="0" step="0.5" oninput="capNote('course')"/>
+        <p class="fh">Q&A calls, community, student emails each month</p>
+      </div>
+      <div class="two-col">
+        <div class="fg">
+          <label class="fl">Minimum enrolments to launch</label>
+          <input type="number" id="crs-min" placeholder="e.g. 10" min="1" oninput="capNote('course')"/>
+          <p class="fh">Lowest you'd hit go</p>
+        </div>
+        <div class="fg">
+          <label class="fl">Ideal / manifest enrolments</label>
+          <input type="number" id="crs-ideal" placeholder="e.g. 50" min="1" oninput="capNote('course')"/>
+          <p class="fh">What you're calling in</p>
+        </div>
+      </div>
+      <div class="live-note" id="note-course"></div>
+    </div>
+
+    <!-- Membership -->
+    <div class="cb" id="cb-membership">
+      <div class="ctx">💡 Your time is shared across all members. Price per member must reflect the full monthly delivery cost at both minimum and ideal capacity.</div>
+      <div class="fg">
+        <label class="fl">Total monthly delivery hours</label>
+        <input type="number" id="mem-hrs" placeholder="e.g. 12" min="0.5" step="0.5" oninput="capNote('membership')"/>
+        <p class="fh">Calls + content creation + community management</p>
+      </div>
+      <div class="two-col">
+        <div class="fg">
+          <label class="fl">Minimum members to open</label>
+          <input type="number" id="mem-min" placeholder="e.g. 10" min="1" oninput="capNote('membership')"/>
+          <p class="fh">Lowest you'd launch with</p>
+        </div>
+        <div class="fg">
+          <label class="fl">Ideal / manifest members</label>
+          <input type="number" id="mem-ideal" placeholder="e.g. 80" min="1" oninput="capNote('membership')"/>
+          <p class="fh">What you're calling in</p>
+        </div>
+      </div>
+      <div class="live-note" id="note-membership"></div>
+    </div>
+
+    <p class="err" id="err3">Please fill in all fields to continue</p>
+    <div class="brow">
+      <button class="bbk" onclick="goTo(2)">← Back</button>
+      <button class="bnx" onclick="nxt3()">Next →</button>
+    </div>
+  </div>
+
+  <!-- ───── STEP 4: Energy ───── -->
+  <div class="step" id="step4">
+    <div class="step-eyebrow">Step 4 of 4 — Energy + value</div>
+    <h1 class="step-title">One <em>last layer</em></h1>
+    <p class="step-sub">The numbers give us the floor. Energy and transformation give us the ceiling. Both are real.</p>
+
+    <div class="fg">
+      <label class="fl">Energetic output of this offer</label>
+      <div class="egrid">
+        <button class="ebtn" onclick="selE('low',this)"><span class="ei">🌿</span>Low drain<br><span class="es">Flows easily</span></button>
+        <button class="ebtn" onclick="selE('med',this)"><span class="ei">⚡</span>Moderate<br><span class="es">Engaged effort</span></button>
+        <button class="ebtn" onclick="selE('high',this)"><span class="ei">🔥</span>High output<br><span class="es">Deep presence</span></button>
+      </div>
+    </div>
+
+    <div class="fg">
+      <label class="fl">Transformation value for your client</label>
+      <div class="egrid">
+        <button class="ebtn" onclick="selV('low',this)"><span class="ei">🌱</span>Foundational<br><span class="es">Solid result</span></button>
+        <button class="ebtn" onclick="selV('med',this)"><span class="ei">🌀</span>Significant<br><span class="es">Real shift</span></button>
+        <button class="ebtn" onclick="selV('high',this)"><span class="ei">✨</span>Life-changing<br><span class="es">Deep rebirth</span></button>
+      </div>
+    </div>
+
+    <p class="err" id="err4">Please select both energy level and transformation value to continue</p>
+    <div class="brow">
+      <button class="bbk" onclick="goTo(3)">← Back</button>
+      <button class="bnx rose" onclick="nxt4()">Show me the reality check →</button>
+    </div>
+  </div>
+
+  <!-- ───── STEP 5: Results ───── -->
+  <div class="step" id="step5">
+    <div class="step-eyebrow">Your soul-aligned pricing</div>
+    <h1 class="step-title" id="resHead">Here's the <em>reality check</em></h1>
+
+    <div id="realityBlock" style="margin-bottom:1.75rem;"></div>
+
+    <div class="pgrid" id="pgrid"></div>
+
+    <div class="mblk">
+      <div class="mlbl">Mindset note</div>
+      <div class="mtxt" id="mtxt"></div>
+      <div class="mrq" id="mrq"></div>
+    </div>
+
+    <div class="stt">What's eating your revenue — per sale</div>
+    <div id="costBreakdown"></div>
+
+    <hr class="divider"/>
+
+    <div class="stt">Your pricing range</div>
+
+    <div class="rcard ft">
+      <span class="rtag t-aln">Aligned price</span>
+      <div class="rprice" id="alignedPrice"></div>
+      <div class="rdesc" id="alignedDesc"></div>
+    </div>
+
+    <div class="price-pair">
+      <div class="rcard">
+        <span class="rtag t-min">At minimum capacity</span>
+        <div class="rprice" id="minCapPrice" style="font-size:32px;"></div>
+        <div class="rdesc" id="minCapDesc"></div>
+      </div>
+      <div class="rcard">
+        <span class="rtag t-prm">At ideal capacity</span>
+        <div class="rprice" id="idealCapPrice" style="font-size:32px;"></div>
+        <div class="rdesc" id="idealCapDesc"></div>
+      </div>
+    </div>
+
+    <button class="cpbtn" id="copyBtn" onclick="copySum()">📋 Copy full summary to clipboard</button>
+    <button class="rebtn" onclick="restart()">Start over with a different offer</button>
+
+    <div class="disclaimer">
+      <div class="disclaimer-icon">🌀</div>
+      <div class="disclaimer-text">
+        <strong>This is a guide, not a rule.</strong> The numbers give you a floor and a reality check — but pricing is also intuition. A good price feels <em>a little</em> stressy to say out loud, like a stretch you're not quite sure you can hold. That's normal. What it shouldn't feel like is a full panic when someone asks how much. If you're there, come back and revisit the costs. If you're just scared — that's the work. Trust your gut alongside the maths.
+      </div>
+    </div>
+
+    <div class="prompts-section">
+      <h2 class="prompts-title">Want to go <em>deeper?</em></h2>
+      <p class="prompts-sub">Use these prompts to keep the conversation going with an AI tool like Claude or ChatGPT. Each one is designed to help you dig into a different angle.</p>
+
+      <div class="prompt-card">
+        <div class="prompt-header" onclick="togglePrompt('p1')">
+          <span class="prompt-icon">💸</span>
+          <div class="prompt-label">I need to explore more pricing scenarios<span>Run through different numbers, capacities, and "what ifs"</span></div>
+          <span class="prompt-toggle" id="pt1">▼</span>
+        </div>
+        <div class="prompt-body" id="pb1">
+          <div class="prompt-text" id="ptxt1">I'm working on pricing an offer called [offer name]. It's a [offer type — e.g. 6-week group coaching container / self-paced course / 1:1 package].
+
+My dream price is [your number]. I've worked through a basic cost calculator and my real costs suggest I need around [suggested price]. I want to explore this more deeply.
+
+Here are my numbers:
+- Fixed monthly costs for this offer: [amount]
+- Tax rate: [%]
+- Profit set-aside: [%]
+- Self-care budget per delivery: [amount]
+- Minimum capacity I'd run it for: [number]
+- Ideal / manifested capacity: [number]
+
+Can you help me run through a few different pricing scenarios — including what happens if I only hit minimum capacity, what I'd need to charge to make it worth my energy at different fill rates, and what the numbers look like if I restructure the offer slightly? I want to see the full picture before I decide.</div>
+          <button class="prompt-copy-btn" onclick="copyPrompt('ptxt1',this)">Copy prompt</button>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-header" onclick="togglePrompt('p2')">
+          <span class="prompt-icon">🧠</span>
+          <div class="prompt-label">I have money mindset stuff coming up around this price<span>Work through the blocks that are keeping you stuck</span></div>
+          <span class="prompt-toggle" id="pt2">▼</span>
+        </div>
+        <div class="prompt-body" id="pb2">
+          <div class="prompt-text" id="ptxt2">I'm working on pricing an offer and the numbers are telling me I should charge [price], but something feels off. I want to explore what's coming up for me around this.
+
+When I think about saying this price out loud, I feel [describe the feeling — e.g. like I'm not worth it / like people will say no / like I'm being greedy / like I haven't earned it yet].
+
+I'd like you to help me work through this as a money mindset exploration. Ask me questions one at a time. Don't rush to fix it — I want to understand where this is coming from. We can look at:
+- Where this belief might have come from
+- Whether it's actually true or a story I've inherited
+- What I would tell a client or friend in the same situation
+- What it would mean for my business and energy if I kept undercharging
+- What a more aligned belief around money and pricing might look like for me
+
+Go gently but don't let me off the hook.</div>
+          <button class="prompt-copy-btn" onclick="copyPrompt('ptxt2',this)">Copy prompt</button>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-header" onclick="togglePrompt('p3')">
+          <span class="prompt-icon">💰</span>
+          <div class="prompt-label">Tell me more about the Profit First method<span>Understand the system behind the tax + profit set-asides in this calculator</span></div>
+          <span class="prompt-toggle" id="pt3">▼</span>
+        </div>
+        <div class="prompt-body" id="pb3">
+          <div class="prompt-text" id="ptxt3">I've been using a pricing calculator that's built on the Profit First method — the idea of paying yourself, setting aside profit, covering tax, then running the business on what's left.
+
+Can you explain Profit First to me in plain language? I want to understand:
+- What the method actually is and who created it
+- Why it works differently to how most small business owners handle money
+- How the order of operations (profit → tax → owner pay → operating expenses) changes things practically
+- What percentage ranges are typically suggested for different revenue stages
+- How I could start implementing this in my business even in a simple way
+- How this connects to pricing my offers — why my price needs to factor in these set-asides upfront
+
+I'm a [coach / healer / spiritual entrepreneur / service provider] running a small online business. Keep it practical and accessible — I don't want an accounting lecture.</div>
+          <button class="prompt-copy-btn" onclick="copyPrompt('ptxt3',this)">Copy prompt</button>
+        </div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-header" onclick="togglePrompt('p4')">
+          <span class="prompt-icon">✨</span>
+          <div class="prompt-label">Help me build out this offer or write the sales page<span>Go from priced to packaged and ready to sell</span></div>
+          <span class="prompt-toggle" id="pt4">▼</span>
+        </div>
+        <div class="prompt-body" id="pb4">
+          <div class="prompt-text" id="ptxt4">I've just finished pricing my offer and I'm ready to build it out properly. Here's what I know so far:
+
+Offer name: [name]
+Offer type: [1:1 / group program / course / membership]
+Price: [your price]
+Who it's for: [your ideal client]
+The main transformation or result: [what they walk away with]
+Duration / format: [e.g. 6 weeks, weekly calls + Voxer support / self-paced with monthly Q&A]
+
+I need help with [choose one or more]:
+- Naming and positioning this offer so it stands out
+- Writing a sales page that converts without feeling pushy
+- Creating a clear offer breakdown (what's included, how it works, who it's for, what they get)
+- Writing the "is this for you?" and "is this NOT for you?" sections
+- Coming up with a launch plan or content strategy to sell it
+
+My brand voice is [describe your vibe — e.g. warm and direct, spiritual but grounded, no fluff]. Please write in that voice and don't make it sound generic or AI-written.</div>
+          <button class="prompt-copy-btn" onclick="copyPrompt('ptxt4',this)">Copy prompt</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- end step5 -->
+
+  <div class="calc-footer">
+    Built with 💖 by <a href="https://www.rebirthyourbiz.com" target="_blank" rel="noopener">Rebirth Your Biz</a> · Soul-led strategy for spiritual entrepreneurs<br/>
+    <a href="https://www.rebirthyourbiz.com" target="_blank" rel="noopener" class="footer-cta">Visit rebirthyourbiz.com →</a>
+  </div>
+
+</div><!-- end page-wrap -->
+
+<script>
+  var cur=0, offerType=null, eLevel=null, vLevel=null;
+  var toolCosts=[], otherCosts=[];
+  var EM={low:1.0,med:1.15,high:1.30}, VM={low:1.0,med:1.25,high:1.55};
+  var STEPS=['Your offer','Overhead costs','Your cut','Time + capacity','Energy + value'];
+
+  var MS={
+    low_low:{t:"This offer flows naturally for you — which is wonderful. The risk is undervaluing what feels easy. Easy for you is not easy for your client.",q:"What would it mean if you charged for the result, not just the effort?"},
+    low_med:{t:"You've built real skill here. This work feels smooth because you've done the reps. Your clients are still getting a significant result. Don't let ease trick you into undercharging.",q:"If your best friend was delivering this offer, what would you tell them to charge?"},
+    low_high:{t:"A potent offer that flows easily — that's mastery, not a reason to discount. Life-changing results deserve life-changing investment.",q:"What belief would you need to release to charge what this transformation is worth?"},
+    med_low:{t:"You're investing real effort here. Make sure your price honours that — burnout is not a business strategy.",q:"Are you leaving room for the bad weeks, the prep days, and the recovery time?"},
+    med_med:{t:"This is the zone where most coaches quietly undercharge because it 'feels fair.' But fair to who? Fair to your time, your energy, your years of experience.",q:"What does it feel like in your body when you say your current price out loud?"},
+    med_high:{t:"High output + high transformation is a premium combination. The market for life-changing work is far less price-sensitive than you think.",q:"Who is your dream client, and what is this result actually worth to them?"},
+    high_low:{t:"High delivery energy for a foundational result — worth checking if this offer is structured efficiently. Could you get the same outcome with less of your energy?",q:"Is there a way to deliver this transformation that costs you less but gives the client the same result?"},
+    high_med:{t:"Deep presence work deserves deep compensation. If this offer is draining you, your price is one of the first places to look.",q:"What would you need to charge to feel genuinely excited — not just okay — about taking on this client?"},
+    high_high:{t:"This is your most sacred offer. Price it accordingly. Clients drawn to this level of work expect to invest seriously — a low price can actually repel the right people.",q:"What would it feel like to charge a price that truly honours the depth of this work?"}
+  };
+
+  function updateProfitDisplay(){
+    var v=document.getElementById('profitPct').value;
+    document.getElementById('profitDisplay').textContent=v+'%';
+  }
+
+  function togglePrompt(id){
+    var body=document.getElementById('pb'+id.slice(1));
+    var toggle=document.getElementById('pt'+id.slice(1));
+    var isOpen=body.classList.contains('open');
+    body.classList.toggle('open',!isOpen);
+    toggle.classList.toggle('open',!isOpen);
+  }
+
+  function copyPrompt(txtId,btn){
+    var text=document.getElementById(txtId).textContent;
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent='✓ Copied!';
+      btn.classList.add('copied');
+      setTimeout(function(){btn.textContent='Copy prompt';btn.classList.remove('copied');},2500);
+    });
+  }
+
+  function sym(){return document.getElementById('currency').value||'$';}
+  function fmt(n){return sym()+Math.round(n).toLocaleString();}
+  function fmtD(n){return sym()+(Math.round(n*100)/100).toFixed(2);}
+
+  function updateSymbols(){
+    document.querySelectorAll('.px').forEach(function(e){e.textContent=sym();});
+    var sc=document.getElementById('sym-sc');
+    if(sc) sc.textContent=sym();
+    updateFixedTotal();
+  }
+
+  function setOT(t){
+    offerType=t;
+    ['solo','group','course','membership'].forEach(function(x){
+      document.getElementById('oc-'+x).classList.toggle('sel',x===t);
+    });
+  }
+
+  function goTo(n){
+    document.getElementById('step'+cur).classList.remove('visible');
+    if(n===3) setupCap();
+    document.getElementById('step'+n).classList.add('visible');
+    cur=n;
+    updProg();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function updProg(){
+    for(var i=0;i<5;i++){
+      var e=document.getElementById('ps'+i);
+      e.classList.remove('done','active');
+      if(i<cur) e.classList.add('done');
+      else if(i===cur) e.classList.add('active');
+    }
+    var lbl = cur===4 ? 'Final step' : (cur===0 ? 'Let\'s begin' : 'Step '+(cur+1)+' of 5 — '+STEPS[cur]);
+    document.getElementById('pLabel').textContent = lbl;
+  }
+
+  function setupCap(){
+    var subs={
+      solo:'Your time is the one thing you can\'t get back. Let\'s make sure it\'s properly accounted for.',
+      group:'How many people can you hold while still delivering real transformation for each of them?',
+      course:'Let\'s look at your creation investment and what each sale needs to cover.',
+      membership:'What does it actually cost you each month to hold this space well?'
+    };
+    document.getElementById('cap-sub').textContent = subs[offerType]||subs.solo;
+    ['solo','group','course','membership'].forEach(function(t){
+      document.getElementById('cb-'+t).classList.toggle('visible',t===offerType);
+    });
+  }
+
+  function addRow(type){
+    var arr = type==='tool' ? toolCosts : otherCosts;
+    arr.push({name:'',amount:0});
+    renderLists();
+  }
+
+  function removeRow(type,i){
+    var arr = type==='tool' ? toolCosts : otherCosts;
+    arr.splice(i,1);
+    renderLists();
+  }
+
+  function renderLists(){
+    ['tool','other'].forEach(function(type){
+      var arr = type==='tool' ? toolCosts : otherCosts;
+      var el = document.getElementById(type==='tool'?'toolList':'otherList');
+      el.innerHTML='';
+      arr.forEach(function(row,i){
+        var d=document.createElement('div');
+        d.className='irow';
+        var ph = type==='tool' ? 'e.g. Podia, Zoom, Kajabi, Canva…' : 'e.g. Design help, props, ads…';
+        var arrName = type==='tool' ? 'toolCosts' : 'otherCosts';
+        d.innerHTML='<input type="text" placeholder="'+ph+'" value="'+row.name+'" oninput="'+arrName+'['+i+'].name=this.value" style="flex:2;padding:11px 14px;border:1px solid var(--border-mid);border-radius:8px;font-size:15px;font-family:DM Sans,sans-serif;background:var(--warm-white);color:var(--text);">'
+          +'<div class="pfx" style="flex:1;position:relative;">'
+          +'<span class="px" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--text-light);pointer-events:none;">'+sym()+'</span>'
+          +'<input type="number" placeholder="0" min="0" value="'+(row.amount||'')+'" oninput="'+arrName+'['+i+'].amount=parseFloat(this.value)||0;updateFixedTotal()" style="width:100%;padding:11px 14px 11px 28px;border:1px solid var(--border-mid);border-radius:8px;font-size:15px;font-family:DM Sans,sans-serif;background:var(--warm-white);color:var(--text);">'
+          +'</div>'
+          +'<button class="irm" onclick="removeRow(\''+type+'\','+i+')">✕</button>';
+        el.appendChild(d);
+      });
+    });
+    updateFixedTotal();
+  }
+
+  function getFixed(){
+    return [...toolCosts,...otherCosts].reduce(function(s,r){return s+(r.amount||0);},0);
+  }
+
+  function updateFixedTotal(){
+    document.getElementById('fixedTotalDisplay').textContent=fmt(getFixed());
+  }
+
+  function updateCutNote(){
+    var tax=parseFloat(document.getElementById('taxRate').value)||0;
+    var prof=parseFloat(document.getElementById('profitPct').value)||10;
+    var scAmt=parseFloat(document.getElementById('scAmt').value)||0;
+    var scName=document.getElementById('scName').value;
+    var el=document.getElementById('cutNote');
+    var lines=[];
+    if(tax>0) lines.push('Tax ('+tax+'%) pulls '+sym()+Math.round(100*tax/100)+' from every '+sym()+'100 earned');
+    if(prof>0) lines.push('Profit set-aside ('+prof+'%) keeps '+sym()+prof+' of every '+sym()+'100 working for you');
+    if(scAmt>0) lines.push('Self-care budget: '+fmt(scAmt)+' per delivery'+(scName?' — '+scName:''));
+    if(lines.length>0){
+      el.style.display='block';
+      el.innerHTML='<strong>Your Profit First breakdown:</strong> '+lines.join(' · ');
+    } else { el.style.display='none'; }
+  }
+
+  function getDeduct(){
+    var tax=parseFloat(document.getElementById('taxRate').value)||0;
+    var prof=parseFloat(document.getElementById('profitPct').value)||10;
+    return (tax+prof)/100;
+  }
+
+  function getScAmt(){ return parseFloat(document.getElementById('scAmt').value)||0; }
+
+  function getPayFee(){
+    return (parseFloat(document.getElementById('payFee').value)||0)/100;
+  }
+
+  function getCap(){
+    if(offerType==='solo'){
+      var h=parseFloat(document.getElementById('solo-hrs').value)||0;
+      var mn=parseFloat(document.getElementById('solo-min').value)||0;
+      var id=parseFloat(document.getElementById('solo-ideal').value)||0;
+      return{valid:h>0&&mn>0&&id>0,minU:mn,idealU:id,ul:'client',totalHrs:h*id,minHrs:h*mn,perUnitHrs:h};
+    }
+    if(offerType==='group'){
+      var hpw=parseFloat(document.getElementById('grp-hpw').value)||0;
+      var wks=parseFloat(document.getElementById('grp-wks').value)||0;
+      var adm=parseFloat(document.getElementById('grp-adm').value)||0;
+      var mn=parseFloat(document.getElementById('grp-min').value)||0;
+      var id=parseFloat(document.getElementById('grp-ideal').value)||0;
+      var th=(hpw+adm)*wks;
+      return{valid:hpw>0&&wks>0&&mn>0&&id>0,minU:mn,idealU:id,ul:'participant',totalHrs:th,minHrs:th};
+    }
+    if(offerType==='course'){
+      var cre=parseFloat(document.getElementById('crs-cre').value)||0;
+      var amt=parseFloat(document.getElementById('crs-amt').value)||1;
+      var sup=parseFloat(document.getElementById('crs-sup').value)||0;
+      var mn=parseFloat(document.getElementById('crs-min').value)||0;
+      var id=parseFloat(document.getElementById('crs-ideal').value)||0;
+      var mh=cre/amt+sup;
+      return{valid:cre>0&&amt>0&&mn>0&&id>0,minU:mn,idealU:id,ul:'enrolment',totalHrs:mh,minHrs:mh};
+    }
+    if(offerType==='membership'){
+      var h=parseFloat(document.getElementById('mem-hrs').value)||0;
+      var mn=parseFloat(document.getElementById('mem-min').value)||0;
+      var id=parseFloat(document.getElementById('mem-ideal').value)||0;
+      return{valid:h>0&&mn>0&&id>0,minU:mn,idealU:id,ul:'member',totalHrs:h,minHrs:h};
+    }
+    return{valid:false};
+  }
+
+  function capNote(type){
+    var c=getCap();
+    if(!c.valid) return;
+    var notes={
+      solo:'→ '+(document.getElementById('solo-hrs').value||0)+' hrs × '+c.idealU+' clients = '+Math.round(c.totalHrs)+' hrs/mo at ideal · '+Math.round(c.minHrs)+' hrs/mo at minimum',
+      group:'→ '+((parseFloat(document.getElementById('grp-hpw').value)||0)+(parseFloat(document.getElementById('grp-adm').value)||0))*(parseFloat(document.getElementById('grp-wks').value)||0)+' total hrs per round · min '+c.minU+' spots · ideal '+c.idealU+' spots',
+      course:'→ '+((parseFloat(document.getElementById('crs-cre').value)||0)/(parseFloat(document.getElementById('crs-amt').value)||1)).toFixed(1)+' creation hrs/mo amortised + '+(document.getElementById('crs-sup').value||0)+' support hrs/mo',
+      membership:'→ '+c.totalHrs+' hrs ÷ '+c.idealU+' members = '+(c.totalHrs/c.idealU).toFixed(2)+' hrs per member at ideal'
+    };
+    var el=document.getElementById('note-'+type);
+    if(el) el.textContent=notes[type]||'';
+  }
+
+  function calcPPU(fixed,deduct,fee,units,scAmt){
+    if(units<=0) return 0;
+    var fpu=(fixed+scAmt)/units;
+    return fpu/(1-deduct-fee);
+  }
+
+  function nxt0(){
+    var d=parseFloat(document.getElementById('dreamPrice').value);
+    if(!offerType||!d||d<=0){
+      document.getElementById('err0').style.display='block';
+      return;
+    }
+    document.getElementById('err0').style.display='none';
+    renderLists();
+    goTo(1);
+  }
+
+  function nxt3(){
+    var c=getCap();
+    if(!c.valid){
+      document.getElementById('err3').style.display='block';
+      return;
+    }
+    document.getElementById('err3').style.display='none';
+    goTo(4);
+  }
+
+  function selE(l,btn){
+    document.querySelectorAll('.egrid')[0].querySelectorAll('.ebtn').forEach(function(b){b.classList.remove('sel');});
+    btn.classList.add('sel');
+    eLevel=l;
+  }
+
+  function selV(l,btn){
+    document.querySelectorAll('.egrid')[1].querySelectorAll('.ebtn').forEach(function(b){b.classList.remove('sel');});
+    btn.classList.add('sel');
+    vLevel=l;
+  }
+
+  function nxt4(){
+    if(!eLevel||!vLevel){
+      document.getElementById('err4').style.display='block';
+      return;
+    }
+    document.getElementById('err4').style.display='none';
+    calcShow();
+    goTo(5);
+  }
+
+  function calcShow(){
+    var dream=parseFloat(document.getElementById('dreamPrice').value)||0;
+    var offerName=document.getElementById('offerName').value||'Your Offer';
+    var fixed=getFixed();
+    var deduct=getDeduct();
+    var fee=getPayFee();
+    var scAmt=getScAmt();
+    var scName=document.getElementById('scName').value;
+    var netPct=1-deduct-fee;
+    var cap=getCap();
+    var taxPct=parseFloat(document.getElementById('taxRate').value)||0;
+    var profPct=parseFloat(document.getElementById('profitPct').value)||10;
+
+    var baseMin=calcPPU(fixed,deduct,fee,cap.minU,scAmt);
+    var baseIdeal=calcPPU(fixed,deduct,fee,cap.idealU,scAmt);
+    var baseAligned=Math.max(baseMin,baseIdeal);
+
+    var minCapP=Math.ceil(baseMin*EM[eLevel]*VM[vLevel]/50)*50;
+    var idealCapP=Math.ceil(baseIdeal*EM[eLevel]*VM[vLevel]/50)*50;
+    var aligned=Math.ceil(baseAligned*EM[eLevel]*VM[vLevel]/50)*50;
+    var hrly=cap.totalHrs>0?Math.round(aligned*netPct/cap.totalHrs*(offerType==='solo'?cap.idealU:1)):0;
+
+    // Use dream price for the per-sale breakdown (so they see what their gut number actually covers)
+    var breakdownPrice = dream > 0 ? dream : aligned;
+
+    var minCapP=Math.ceil(baseMin*EM[eLevel]*VM[vLevel]/50)*50;
+    var idealCapP=Math.ceil(baseIdeal*EM[eLevel]*VM[vLevel]/50)*50;
+    var aligned=Math.ceil(baseAligned*EM[eLevel]*VM[vLevel]/50)*50;
+    var hrly=cap.totalHrs>0?Math.round(aligned*netPct/cap.totalHrs*(offerType==='solo'?cap.idealU:1)):0;
+
+    document.getElementById('resHead').innerHTML='Here\'s the <em>reality check</em> — '+offerName;
+
+    // Reality block
+    var gap=aligned-dream;
+    var rb=document.getElementById('realityBlock');
+    if(gap>50){
+      rb.innerHTML='<div class="rb gap-style">'
+        +'<div class="rb-lbl g">Your dream price vs what the numbers say</div>'
+        +'<div class="rb-nums">'
+        +'<div class="rb-num-wrap"><div class="rbn-label">You were thinking</div><div class="rb-n dream">'+fmt(dream)+'</div></div>'
+        +'<div class="rb-arrow">→</div>'
+        +'<div class="rb-num-wrap"><div class="rbn-label">You actually need</div><div class="rb-n gap-c">'+fmt(aligned)+'</div></div>'
+        +'</div>'
+        +'<div class="rb-msg">There\'s a <strong>'+fmt(gap)+' gap</strong> between what you were going to charge and what actually covers your real costs, time, and energy. See the breakdown below — it shows you exactly what\'s eating it.</div>'
+        +'<div class="rb-q">→ The discomfort about charging '+fmt(aligned)+' is worth sitting with. What would need to be true for this price to feel okay?</div>'
+        +'</div>';
+    } else if(gap<-50){
+      rb.innerHTML='<div class="rb ok-style">'
+        +'<div class="rb-lbl o">Your dream price is above the cost floor</div>'
+        +'<div class="rb-nums">'
+        +'<div class="rb-num-wrap"><div class="rbn-label">You were thinking</div><div class="rb-n ok-c">'+fmt(dream)+'</div></div>'
+        +'<div class="rb-arrow">→</div>'
+        +'<div class="rb-num-wrap"><div class="rbn-label">Cost-based floor</div><div class="rb-n" style="color:var(--text-mid);">'+fmt(aligned)+'</div></div>'
+        +'</div>'
+        +'<div class="rb-msg">Your gut number is above what the math requires — that\'s a good sign. The aligned price shown is the cost-based floor. Your dream number may be exactly where you should land.</div>'
+        +'<div class="rb-q">→ If the numbers support it, what\'s actually stopping you from charging '+fmt(dream)+' or more?</div>'
+        +'</div>';
+    } else {
+      rb.innerHTML='<div class="rb ok-style">'
+        +'<div class="rb-lbl o">Your gut was right</div>'
+        +'<div class="rb-nums"><div class="rb-num-wrap"><div class="rbn-label">Your dream price</div><div class="rb-n ok-c">'+fmt(dream)+'</div></div></div>'
+        +'<div class="rb-msg">Your dream price and your cost-based floor are closely aligned. Your instincts are solid — now it\'s about owning it.</div>'
+        +'<div class="rb-q">→ Does this feel easy to say out loud, or is there still some resistance? That\'s worth noticing.</div>'
+        +'</div>';
+    }
+
+    // Metric grid
+    document.getElementById('pgrid').innerHTML=''
+      +'<div class="mm"><div class="ml">Revenue at ideal</div><div class="mv">'+fmt(aligned*cap.idealU)+'</div></div>'
+      +'<div class="mm"><div class="ml">Your cut per '+cap.ul+'</div><div class="mv">'+fmt(aligned*netPct)+'</div></div>'
+      +'<div class="mm"><div class="ml">Effective hourly</div><div class="mv">'+(hrly>0?fmt(hrly)+'/hr':'—')+'</div></div>';
+
+    // Mindset
+    var mk=eLevel+'_'+vLevel;
+    var md=MS[mk]||MS['med_med'];
+    document.getElementById('mtxt').textContent=md.t;
+    document.getElementById('mrq').textContent='→ '+md.q;
+
+    // Cost breakdown — based on DREAM price so they see what their gut number actually covers
+    var all=[...toolCosts,...otherCosts].filter(function(r){return r.amount>0;});
+    var cb='<div class="srow" style="opacity:0.6;font-size:12px;"><span class="sl">Based on your dream price of '+fmt(dream)+' per '+cap.ul+'</span><span class="sv"></span></div>';
+    var totalRev=breakdownPrice*cap.idealU;
+    all.forEach(function(r){
+      var pct=totalRev>0?(r.amount/totalRev*100).toFixed(1):'0';
+      cb+='<div class="srow"><span class="sl">'+r.name+'</span><span class="sv">'+fmt(r.amount)+'/mo <span class="sub">'+pct+'% of ideal revenue</span></span></div>';
+    });
+    if(fee>0){
+      cb+='<div class="srow"><span class="sl">Payment fees ('+(fee*100).toFixed(1)+'%)</span><span class="sv">'+fmt(breakdownPrice*fee)+' per '+cap.ul+'</span></div>';
+    }
+    if(taxPct>0){
+      cb+='<div class="srow"><span class="sl">Tax ('+taxPct+'%)</span><span class="sv">'+fmt(breakdownPrice*taxPct/100)+' per '+cap.ul+'</span></div>';
+    }
+    if(profPct>0){
+      cb+='<div class="srow"><span class="sl">Profit set-aside ('+profPct+'%)</span><span class="sv">'+fmt(breakdownPrice*profPct/100)+' per '+cap.ul+'</span></div>';
+    }
+    if(scAmt>0){
+      cb+='<div class="srow"><span class="sl">Self-care budget'+(scName?' — '+scName:'')+'</span><span class="sv">'+fmt(scAmt/cap.idealU)+' per '+cap.ul+'</span></div>';
+    }
+    var leftOver=breakdownPrice*netPct - (scAmt/cap.idealU) - (fixed/cap.idealU);
+    cb+='<div class="srow hl"><span class="sl">What\'s left for you per '+cap.ul+' (at your dream price)</span><span class="sv">'+(leftOver>0?fmt(leftOver):'— not enough to cover costs')+'</span></div>';
+    document.getElementById('costBreakdown').innerHTML=cb;
+
+    // Price cards
+    document.getElementById('alignedPrice').textContent=fmt(aligned);
+    document.getElementById('alignedDesc').textContent='Based on your actual costs, time, energy, and transformation value — at ideal capacity of '+cap.idealU+' '+cap.ul+'s. This is the price that actually holds up.';
+    document.getElementById('minCapPrice').textContent=fmt(minCapP);
+    document.getElementById('minCapDesc').textContent='If only '+cap.minU+' '+cap.ul+(cap.minU>1?'s':'')+' sign up — your absolute floor to break even. Don\'t go below this.';
+    document.getElementById('idealCapPrice').textContent=fmt(idealCapP);
+    document.getElementById('idealCapDesc').textContent='Per '+cap.ul+' at your manifested '+cap.idealU+'. Hit your dream number and this is your price.';
+  }
+
+  function copySum(){
+    var dream=parseFloat(document.getElementById('dreamPrice').value)||0;
+    var offerName=document.getElementById('offerName').value||'My Offer';
+    var fixed=getFixed();
+    var deduct=getDeduct();
+    var fee=getPayFee();
+    var scAmt=getScAmt();
+    var scName=document.getElementById('scName').value;
+    var netPct=1-deduct-fee;
+    var cap=getCap();
+    var baseMin=calcPPU(fixed,deduct,fee,cap.minU,scAmt);
+    var baseIdeal=calcPPU(fixed,deduct,fee,cap.idealU,scAmt);
+    var aligned=Math.ceil(Math.max(baseMin,baseIdeal)*EM[eLevel]*VM[vLevel]/50)*50;
+    var minP=Math.ceil(baseMin*EM[eLevel]*VM[vLevel]/50)*50;
+    var idealP=Math.ceil(baseIdeal*EM[eLevel]*VM[vLevel]/50)*50;
+    var s=sym();
+    var gap=aligned-dream;
+    var allCosts=[...toolCosts,...otherCosts].filter(function(r){return r.amount>0;});
+    var costsLine=allCosts.length>0?'\nOFFER COSTS:\n'+allCosts.map(function(r){return '  '+r.name+': '+s+Math.round(r.amount).toLocaleString();}).join('\n'):'\nOFFER COSTS: None added';
+    var text='SOUL-ALIGNED PRICING — '+offerName.toUpperCase()
+      +'\nOffer type: '+offerType+' | Generated with Rebirth Your Biz'
+      +'\n\nYOUR DREAM PRICE: '+s+Math.round(dream).toLocaleString()
+      +'\nCOST-BASED ALIGNED PRICE: '+s+Math.round(aligned).toLocaleString()
+      +'\n'+(Math.abs(gap)>50
+        ?(gap>0?'GAP: '+s+Math.round(gap).toLocaleString()+' — you were undercharging. Your real costs are higher than you realised.'
+               :'GAP: Your gut price was above the cost floor — own that number.')
+        :'Your gut and the numbers are closely aligned. Trust it.')
+      +costsLine
+      +'\n\nTAX: '+(parseFloat(document.getElementById('taxRate').value)||0)+'%'
+      +' | PROFIT: '+(parseFloat(document.getElementById('profitPct').value)||10)+'%'
+      +' | SELF-CARE: '+s+Math.round(scAmt).toLocaleString()+(scName?' ('+scName+')':'')
+      +'\nYour cut per '+cap.ul+': '+s+Math.round(aligned*netPct).toLocaleString()+' ('+Math.round(netPct*100)+'% of each sale)'
+      +'\n\nCAPACITY'
+      +'\nMin '+cap.ul+'s: '+cap.minU+'  |  Ideal: '+cap.idealU
+      +'\n\nPRICING'
+      +'\nAt minimum capacity: '+s+Math.round(minP).toLocaleString()+' per '+cap.ul
+      +'\nAt ideal capacity:   '+s+Math.round(idealP).toLocaleString()+' per '+cap.ul
+      +'\nAligned price:       '+s+Math.round(aligned).toLocaleString()+' per '+cap.ul+'  ← start here'
+      +'\n\nRemember: a good price feels a little stressy — not a full panic. Trust your gut alongside the maths.'
+      +'\nrebirthyourbiz.com';
+
+    navigator.clipboard.writeText(text).then(function(){
+      var btn=document.getElementById('copyBtn');
+      btn.textContent='✓ Copied to clipboard!';
+      btn.classList.add('copied');
+      setTimeout(function(){
+        btn.textContent='📋 Copy full summary to clipboard';
+        btn.classList.remove('copied');
+      },3000);
+    }).catch(function(){
+      alert('Copy failed — please copy manually from the page.');
+    });
+  }
+
+  function restart(){
+    offerType=null; eLevel=null; vLevel=null; toolCosts=[]; otherCosts=[];
+    var ids=['offerName','dreamPrice','payFee','taxRate','scAmt','scName',
+             'solo-hrs','solo-min','solo-ideal','grp-hpw','grp-wks','grp-adm','grp-min','grp-ideal',
+             'crs-cre','crs-amt','crs-sup','crs-min','crs-ideal','mem-hrs','mem-min','mem-ideal'];
+    ids.forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
+    document.getElementById('profitPct').value=10;
+    document.getElementById('profitDisplay').textContent='10%';
+    document.querySelectorAll('.ebtn').forEach(function(b){b.classList.remove('sel');});
+    ['solo','group','course','membership'].forEach(function(x){document.getElementById('oc-'+x).classList.remove('sel');});
+    document.getElementById('toolList').innerHTML='';
+    document.getElementById('otherList').innerHTML='';
+    document.getElementById('cutNote').style.display='none';
+    document.getElementById('fixedTotalDisplay').textContent=fmt(0);
+    ['note-solo','note-group','note-course','note-membership'].forEach(function(id){var e=document.getElementById(id);if(e)e.textContent='';});
+    goTo(0);
+  }
+
+  updProg();
+</script>
+
+</body>
+</html>
